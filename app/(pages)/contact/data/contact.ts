@@ -112,7 +112,7 @@ export const CONTACT_DATA: ContactData = {
     badge: 'RESUME',
     actionText: 'DOWNLOAD RESUME (PDF)',
     actionHref:
-      'https://drive.google.com/file/d/1U-v3jzXz-zQBJmZvlDpBHAvuu0QgZsNr/view?usp=drivesdk',
+      'https://drive.google.com/file/d/1s2MAfvxe1SaoOOEVD2G55GYebVunN29r/view?usp=drivesdk',
     description: 'A one-page summary of my experience, skills and projects.',
   },
 }
