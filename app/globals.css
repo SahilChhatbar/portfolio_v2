@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:is(.dark, .dark *));
+
 :root {
   --background: #f9f7f1;
   --paper-bg: #f9f7f1;
@@ -21,21 +23,38 @@
   --font-mono-code: var(--font-mono);
 }
 
-@theme {
-  --color-paper-bg: #f9f7f1;
-  --color-paper-card: #f4f1ea;
-  --color-paper-white: #fdfbf7;
-  --color-paper-aged: #ece7dc;
+.dark {
+  --background: #121212;
+  --paper-bg: #121212;
+  --paper-card: #222222;
+  --paper-white: #111111;
+  --paper-aged: #333333;
+  --ink-black: #f9f7f1;
+  --ink-primary: #fdfbf7;
+  --ink-rule: #fdfbf7;
+  --ink-dark: #f4f1ea;
+  --ink-body: #ece7dc;
+  --ink-subtle: #ece7dc;
+  --ink-muted: #888888;
+  --ink-light: #777777;
+  --ink-faint: #555555;
+}
 
-  --color-ink-black: #121212;
-  --color-ink-primary: #111111;
-  --color-ink-rule: #111111;
-  --color-ink-dark: #222222;
-  --color-ink-body: #333333;
-  --color-ink-subtle: #444444;
-  --color-ink-muted: #555555;
-  --color-ink-light: #777777;
-  --color-ink-faint: #888888;
+@theme inline {
+  --color-paper-bg: var(--paper-bg);
+  --color-paper-card: var(--paper-card);
+  --color-paper-white: var(--paper-white);
+  --color-paper-aged: var(--paper-aged);
+
+  --color-ink-black: var(--ink-black);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-rule: var(--ink-rule);
+  --color-ink-dark: var(--ink-dark);
+  --color-ink-body: var(--ink-body);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-light: var(--ink-light);
+  --color-ink-faint: var(--ink-faint);
 
   --font-headline: var(--font-playfair), Georgia, 'Times New Roman', serif;
   --font-body: var(--font-newsreader), 'EB Garamond', 'Times New Roman', serif;
@@ -87,11 +106,11 @@ body {
 }
 
 .newspaper-rule-r {
-  border-right: 1px solid rgba(17, 17, 17, 0.25);
+  border-right: 1px solid color-mix(in srgb, var(--ink-rule) 25%, transparent);
 }
 
 .newspaper-rule-l {
-  border-left: 1px solid rgba(17, 17, 17, 0.25);
+  border-left: 1px solid color-mix(in srgb, var(--ink-rule) 25%, transparent);
 }
 
 /* Authentic Drop-Cap */
@@ -164,7 +183,7 @@ body {
     opacity: 0;
     transform: perspective(1600px) rotateY(-10deg) translateX(-14px) scale(0.982);
     filter: brightness(0.9);
-    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.14);
+    box-shadow: -12px 0 32px color-mix(in srgb, var(--ink-primary) 14%, transparent);
   }
   50% {
     opacity: 0.94;
@@ -185,8 +204,75 @@ body {
   backface-visibility: hidden;
 }
 
+/* Lightweight Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Lightweight Stepped Background Paper Crumble Animation (1s per step) */
+@keyframes paperCrumbleStep {
+  0% {
+    transform: scale(1.45) translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.45) translate3d(12%, -9%, 0) rotate(4deg);
+  }
+  50% {
+    transform: scale(1.45) translate3d(-11%, 9.5%, 0) rotate(-3.5deg);
+  }
+  75% {
+    transform: scale(1.45) translate3d(9.5%, 10%, 0) rotate(3deg);
+  }
+  100% {
+    transform: scale(1.45) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.paper-crumble-sheet {
+  transform: scale(1.45);
+  animation: paperCrumbleStep 4s steps(1, end) infinite;
+}
+
+/* Delayed Loading Skeleton Fade-in (avoids flicker on fast loads) */
+@keyframes delayedSkeletonIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.skeleton-delayed {
+  opacity: 0;
+  animation: delayedSkeletonIn 0.2s ease-out 180ms forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-paper-forward {
     animation: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .paper-crumble-sheet {
+    animation: none;
+  }
+
+  .skeleton-delayed {
+    animation-duration: 0.01s;
   }
 }

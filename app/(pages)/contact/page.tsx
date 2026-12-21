@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Card from '@/components/content/Card'
 import Icon from '@/components/icons/Icon'
 import PageContainer from '@/components/layout/PageContainer'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 import { ICONS } from '@/constants/icons'
 import { CONTACT_DATA } from './data/contact'
 
@@ -25,7 +26,7 @@ export default function ContactPage() {
       nextHref={meta.nextHref}
     >
       {/* Banner Lead */}
-      <div className="border-ink-rule mb-6 border-b-2 pb-3">
+      <ScrollReveal className="border-ink-rule mb-6 border-b-2 pb-3">
         <div className="text-ink-subtle mb-1 flex flex-wrap items-center justify-between font-sans text-xs tracking-wider uppercase">
           <span className="text-ink-primary font-bold">{banner.openWireTag}</span>
           <span>{banner.dispatchTag}</span>
@@ -36,12 +37,15 @@ export default function ContactPage() {
         <p className="text-ink-subtle mt-1 font-serif text-sm italic sm:text-base">
           {banner.subtitle}
         </p>
-      </div>
+      </ScrollReveal>
 
       {/* Main 2-Column Broad Layout */}
       <div className="divide-ink-rule/25 grid grid-cols-1 gap-6 divide-y lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Left Column (Span 7): Official Classified Direct Wire Channels */}
-        <div className="space-y-4 lg:col-span-7 lg:pr-6">
+        <ScrollReveal
+          delay={60}
+          className="space-y-4 lg:col-span-7 lg:pr-6"
+        >
           <div className="flex items-center space-x-2">
             <span className="bg-ink-primary text-paper-card text-xs-compact px-2 py-0.5 font-sans font-bold tracking-widest uppercase">
               {directoryTag}
@@ -58,7 +62,7 @@ export default function ContactPage() {
                   className="hover:bg-paper-card flex flex-col justify-between gap-2 px-2 py-3 transition-colors sm:flex-row sm:items-center"
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="border-ink-rule border bg-white p-2">
+                    <div className="border-ink-rule bg-paper-white border p-2">
                       <Icon
                         icon={link.icon}
                         className="text-ink-primary h-5 w-5"
@@ -86,7 +90,7 @@ export default function ContactPage() {
                         href={link.url}
                         target={link.url.startsWith('http') ? '_blank' : undefined}
                         rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="bg-ink-primary text-paper-bg font-headline inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+                        className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors"
                       >
                         <span>OPEN LINK</span>
                         <Icon
@@ -110,10 +114,13 @@ export default function ContactPage() {
               {editorialQuote.subheadline}
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Right Column (Span 5): Availability & Details */}
-        <div className="space-y-6 pt-6 lg:col-span-5 lg:pt-0 lg:pl-6">
+        <ScrollReveal
+          delay={120}
+          className="space-y-6 pt-6 lg:col-span-5 lg:pt-0 lg:pl-6"
+        >
           <div className="flex items-center space-x-2">
             <span className="bg-ink-primary text-paper-card text-xs-compact px-2 py-0.5 font-sans font-bold tracking-widest uppercase">
               {telemetryTag}
@@ -162,7 +169,7 @@ export default function ContactPage() {
           >
             {cvBox.description}
           </Card>
-        </div>
+        </ScrollReveal>
       </div>
     </PageContainer>
   )

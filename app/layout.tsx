@@ -3,6 +3,7 @@ import { Cinzel, Geist_Mono, Newsreader, Playfair_Display } from 'next/font/goog
 import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/layout/Header'
 import Navigation from '@/components/layout/Navigation'
+import PaperCrumbles from '@/components/ui/PaperCrumbles'
 import './globals.css'
 
 const playfair = Playfair_Display({
@@ -31,7 +32,10 @@ const geistMono = Geist_Mono({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#f9f7f1',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f9f7f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#121212' },
+  ],
   width: 'device-width',
   initialScale: 1,
 }
@@ -102,11 +106,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${playfair.variable} ${newsreader.variable} ${cinzel.variable} ${geistMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="bg-paper-bg text-ink-black selection:bg-ink-primary selection:text-paper-bg flex min-h-screen flex-col">
+        <PaperCrumbles />
+
         {/* Outer Broadsheet Paper Container */}
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-3 py-3 sm:px-6 sm:py-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-3 py-3 sm:px-6 sm:py-6 lg:px-8">
           {/* Header Area */}
           <Header />
 

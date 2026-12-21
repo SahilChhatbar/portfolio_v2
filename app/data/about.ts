@@ -81,8 +81,8 @@ export const ABOUT_DATA: AboutData = {
     headline: "HI, I'M SAHIL, A FRONTEND-FOCUSED SOFTWARE DEVELOPER",
     subheadline: 'I build fast, accessible web apps with React, Next.js and TypeScript.',
     bioParagraphs: [
-      'I turn complicated workflows into interfaces that feel simple. At Lamda Logs I shipped features across three enterprise products, from tables that handle large datasets to multi-step forms, dashboards and document viewers, working from Figma designs alongside designers and QA.',
-      'I care about what users feel but rarely notice: fast loads, keyboard and screen-reader support, and code that teammates can pick up without a walkthrough. Outside work I build full-stack side projects: a fitness tracker, a radio streaming app and a movie discovery site.',
+      'I turn complicated workflows into interfaces that feel simple. In my professional work, I shipped features across three enterprise products, from tables that handle large datasets to multi-step forms, dashboards and document viewers, working from Figma designs alongside designers and QA. I also collaborated with backend developers for efficient API integration and data flow.',
+      'I care about what users feel but rarely notice: fast loads, keyboard and screen-reader support, and code that teammates can pick up without a walkthrough. Outside of work, I build full stack projects and keep myself upto date with latest trends in AI.',
       'I hold a B.E. in Computer Science (AI & ML) with a 9.04 CGPA. I use AI tools like Claude Code and Codex to move faster, while still reviewing and understanding everything I ship.',
     ],
     quote: 'Build with curiosity, solve with clarity, and keep creating beyond the screen.',

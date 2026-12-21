@@ -4,6 +4,7 @@ import ImageFrame from '@/components/content/ImageFrame'
 import Icon from '@/components/icons/Icon'
 import PageContainer from '@/components/layout/PageContainer'
 import Divider from '@/components/ui/Divider'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 import { ICONS } from '@/constants/icons'
 import { PROJECTS_DATA, type ProjectItem } from './data/projects'
 
@@ -87,7 +88,7 @@ function SecondaryProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-ink-primary text-paper-bg font-headline inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+              className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors"
             >
               <span>VIEW ON GITHUB</span>
               <Icon
@@ -133,7 +134,7 @@ export default function ProjectsPage() {
     >
       {/* Featured Lead Project (Full Broadsheet Lead) */}
       {featuredProject && (
-        <div className="pb-6">
+        <ScrollReveal className="pb-6">
           <Article
             kicker={featuredProject.kicker || 'FEATURED PROJECT • FULL-STACK APP'}
             headline={featuredProject.leadHeadline}
@@ -162,7 +163,7 @@ export default function ProjectsPage() {
                 : undefined
             }
           />
-        </div>
+        </ScrollReveal>
       )}
 
       <Divider type="double" />
@@ -173,12 +174,16 @@ export default function ProjectsPage() {
           {secondaryProjects.map((project, index) => {
             const isFirst = index === 0
             return (
-              <SecondaryProjectCard
+              <ScrollReveal
                 key={project.id}
-                project={project}
-                defaultWireTag={`PROJECT 0${index + 2}`}
+                delay={(index % 2) * 90}
                 className={`lg:col-span-6 ${isFirst ? 'lg:pr-6' : 'pt-6 lg:pt-0 lg:pl-6'}`}
-              />
+              >
+                <SecondaryProjectCard
+                  project={project}
+                  defaultWireTag={`PROJECT 0${index + 2}`}
+                />
+              </ScrollReveal>
             )
           })}
         </div>
@@ -187,7 +192,7 @@ export default function ProjectsPage() {
       <Divider type="single" />
 
       {/* Bottom GitHub Repositories Banner */}
-      <div className="bg-paper-card border-ink-rule flex flex-col items-start justify-between gap-4 border-2 p-4 sm:flex-row sm:items-center">
+      <ScrollReveal className="bg-paper-card border-ink-rule flex flex-col items-start justify-between gap-4 border-2 p-4 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="text-xs-compact text-ink-primary font-sans font-bold tracking-wider uppercase">
             {githubSection.tag}
@@ -202,7 +207,7 @@ export default function ProjectsPage() {
           href={githubSection.actionHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-ink-primary text-paper-bg font-headline inline-flex shrink-0 items-center space-x-1.5 px-4 py-2 text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors hover:bg-neutral-800"
+          className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex shrink-0 items-center space-x-1.5 px-4 py-2 text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors"
         >
           <span>{githubSection.actionText}</span>
           <Icon
@@ -210,7 +215,7 @@ export default function ProjectsPage() {
             className="h-3.5 w-3.5"
           />
         </a>
-      </div>
+      </ScrollReveal>
     </PageContainer>
   )
 }

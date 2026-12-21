@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import PageContainer from '@/components/layout/PageContainer'
 import Divider from '@/components/ui/Divider'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 import { EXPERIENCE_DATA } from './data/experience'
 
 export const metadata: Metadata = {
@@ -28,8 +29,9 @@ export default function ExperiencePage() {
         {/* Left / Main Stories (Span 8) */}
         <div className="space-y-8 lg:col-span-8 lg:pr-6">
           {roles.map((role, rIdx) => (
-            <div
+            <ScrollReveal
               key={role.id}
+              delay={rIdx > 0 ? 60 : 0}
               className="space-y-8"
             >
               {rIdx > 0 && <Divider type="double" />}
@@ -112,7 +114,7 @@ export default function ExperiencePage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 
@@ -120,8 +122,9 @@ export default function ExperiencePage() {
         <div className="space-y-6 pt-6 lg:col-span-4 lg:pt-0 lg:pl-6">
           {/* Company Dossiers */}
           {companyList.map((comp, dIdx) => (
-            <div
+            <ScrollReveal
               key={dIdx}
+              delay={dIdx * 80}
               className="border-ink-rule bg-paper-card border-2 p-3"
             >
               <div className="border-ink-rule mb-2 flex items-start justify-between gap-2 border-b pb-1">
@@ -148,7 +151,7 @@ export default function ExperiencePage() {
               <div className="border-ink-rule/20 text-fine text-ink-body mt-3 border-t pt-2 font-mono">
                 {comp.headquarters}
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

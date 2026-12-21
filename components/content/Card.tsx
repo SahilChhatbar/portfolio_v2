@@ -38,11 +38,11 @@ export default function Card({
             {title}
           </h4>
         )}
-        <div className="font-serif text-xs leading-relaxed text-neutral-300 sm:text-sm">
+        <div className="text-paper-aged font-serif text-xs leading-relaxed sm:text-sm">
           {children}
         </div>
         {action && (
-          <div className="mt-3 border-t border-neutral-700 pt-2">
+          <div className="border-ink-muted mt-3 border-t pt-2">
             {action.external ? (
               <a
                 href={action.href}
@@ -101,7 +101,7 @@ export default function Card({
               href={action.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-ink-primary text-paper-bg font-headline inline-flex items-center space-x-1 px-3 py-1 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+              className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex items-center space-x-1 px-3 py-1 text-xs font-bold tracking-wider uppercase transition-colors"
             >
               <span>{action.text}</span>
               <Icon
@@ -112,7 +112,7 @@ export default function Card({
           ) : (
             <Link
               href={action.href}
-              className="bg-ink-primary text-paper-bg font-headline inline-flex items-center space-x-1 px-3 py-1 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+              className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex items-center space-x-1 px-3 py-1 text-xs font-bold tracking-wider uppercase transition-colors"
             >
               <span>{action.text}</span>
               <Icon

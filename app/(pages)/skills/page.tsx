@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Icon from '@/components/icons/Icon'
 import PageContainer from '@/components/layout/PageContainer'
 import Divider from '@/components/ui/Divider'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 import { SKILLS_DATA } from './data/skills'
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function SkillsPage() {
       nextHref={meta.nextHref}
     >
       {/* Editorial Introduction */}
-      <div className="border-ink-rule mb-6 border-b-2 pb-3">
+      <ScrollReveal className="border-ink-rule mb-6 border-b-2 pb-3">
         <div className="text-ink-subtle mb-1 flex flex-wrap items-center justify-between font-sans text-xs tracking-wider uppercase">
           <span className="text-ink-primary font-bold">{intro.indexTag}</span>
           <span>{intro.dispatchTag}</span>
@@ -35,13 +36,14 @@ export default function SkillsPage() {
         <p className="text-ink-subtle mt-1 font-serif text-sm italic sm:text-base">
           {intro.subtitle}
         </p>
-      </div>
+      </ScrollReveal>
 
       {/* Grid of Skill Categories in Editorial Multi-Column Layout */}
       <div className="grid grid-cols-1 gap-6 divide-y md:grid-cols-2 md:divide-y-0 lg:grid-cols-3">
         {categories.map((cat, idx) => (
-          <div
+          <ScrollReveal
             key={cat.category}
+            delay={(idx % 3) * 75}
             className={`border-ink-rule bg-paper-white flex flex-col justify-between border p-4 shadow-2xs ${
               idx > 0 ? 'pt-4 md:pt-4' : ''
             }`}
@@ -64,7 +66,7 @@ export default function SkillsPage() {
                 {cat.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="border-ink-rule/20 bg-paper-card border p-2 transition-colors hover:bg-white"
+                    className="border-ink-rule/20 bg-paper-card hover:bg-paper-white border p-2 transition-colors"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
@@ -77,7 +79,7 @@ export default function SkillsPage() {
                         </span>
                       </div>
                       {skill.level && (
-                        <span className="text-xs-compact bg-paper-white border-ink-rule/20 border px-1.5 py-0.5 font-mono font-semibold text-neutral-600 uppercase">
+                        <span className="text-xs-compact bg-paper-white border-ink-rule/20 text-ink-muted border px-1.5 py-0.5 font-mono font-semibold uppercase">
                           {skill.level}
                         </span>
                       )}
@@ -89,14 +91,14 @@ export default function SkillsPage() {
                 ))}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         ))}
       </div>
 
       <Divider type="ornamental" />
 
       {/* Editorial Skill Summary Notice */}
-      <div className="bg-paper-card border-ink-rule grid grid-cols-1 gap-4 border-2 p-4 md:grid-cols-3">
+      <ScrollReveal className="bg-paper-card border-ink-rule grid grid-cols-1 gap-4 border-2 p-4 md:grid-cols-3">
         <div className="space-y-1 md:col-span-2">
           <div className="text-xs-compact text-ink-primary font-sans font-bold tracking-wider uppercase">
             {takeaway.kicker}
@@ -115,7 +117,7 @@ export default function SkillsPage() {
           </div>
           <div className="text-xs-compact text-ink-light font-mono">{takeaway.versionNote}</div>
         </div>
-      </div>
+      </ScrollReveal>
     </PageContainer>
   )
 }

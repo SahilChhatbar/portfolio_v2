@@ -5,6 +5,7 @@ import ImageFrame from '@/components/content/ImageFrame'
 import PageContainer from '@/components/layout/PageContainer'
 import Divider from '@/components/ui/Divider'
 import DropCap from '@/components/ui/DropCap'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 import { ABOUT_DATA } from './data/about'
 
 export const metadata: Metadata = {
@@ -54,7 +55,7 @@ export default function RootPage() {
       {/* Top Main Article: Text on Left (65%) + Profile Image on Right (35%) on md (768px+) */}
       <div className="flex flex-col gap-6 pb-6 md:flex-row">
         {/* Left Column (65%): Biography & Editorial */}
-        <div className="flex w-full flex-col justify-between md:w-[65%]">
+        <ScrollReveal className="flex w-full flex-col justify-between md:w-[65%]">
           <div>
             {/* Kicker */}
             <div className="text-xs-compact text-ink-primary border-ink-rule mb-1 inline-block border-b pb-0.5 font-sans font-bold tracking-[0.2em] uppercase">
@@ -97,7 +98,7 @@ export default function RootPage() {
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={article.actions.emailUrl}
-                className="bg-ink-primary text-paper-bg font-headline px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+                className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors"
               >
                 {article.actions.emailText}
               </a>
@@ -117,16 +118,20 @@ export default function RootPage() {
               </Link>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Right Column (35%): Profile Photo Frame & Dossier */}
-        <div className="flex w-full shrink-0 flex-col items-center md:w-[35%]">
+        <ScrollReveal
+          delay={90}
+          className="flex w-full shrink-0 flex-col items-center md:w-[35%]"
+        >
           <ImageFrame
             src={profileImage.src}
             alt={profileImage.alt}
             aspectRatio={profileImage.aspectRatio}
             priority={profileImage.priority}
             objectFit="cover"
+            className="sm:max-w-60 md:max-w-55 lg:max-w-68.5"
           />
 
           {/* Side Bio Card */}
@@ -148,7 +153,7 @@ export default function RootPage() {
               </div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       <Divider type="double" />
@@ -156,7 +161,7 @@ export default function RootPage() {
       {/* Secondary 3-Column Editorial Grid */}
       <div className="divide-ink-rule/25 grid grid-cols-1 gap-6 divide-y pt-2 md:grid-cols-3 md:divide-x md:divide-y-0">
         {/* Column 1: Engineering Philosophy */}
-        <div className="space-y-2 pt-3 md:pt-0 md:pr-4">
+        <ScrollReveal className="space-y-2 pt-3 md:pt-0 md:pr-4">
           <h4 className="font-headline text-ink-primary border-ink-rule border-b pb-1 text-lg font-bold uppercase">
             {manifesto.title}
           </h4>
@@ -168,10 +173,13 @@ export default function RootPage() {
               <li key={index}>{point}</li>
             ))}
           </ul>
-        </div>
+        </ScrollReveal>
 
         {/* Column 2: Continuous Improvement */}
-        <div className="space-y-2 pt-3 md:px-4 md:pt-0">
+        <ScrollReveal
+          delay={80}
+          className="space-y-2 pt-3 md:px-4 md:pt-0"
+        >
           <h4 className="font-headline text-ink-primary border-ink-rule border-b pb-1 text-lg font-bold uppercase">
             {refactoring.title}
           </h4>
@@ -183,19 +191,22 @@ export default function RootPage() {
               {p}
             </p>
           ))}
-        </div>
+        </ScrollReveal>
 
         {/* Column 3: Interests & Hobbies */}
-        <div className="space-y-2 pt-3 md:pt-0 md:pl-4">
+        <ScrollReveal
+          delay={160}
+          className="space-y-2 pt-3 md:pt-0 md:pl-4"
+        >
           <Card
             title={offDuty.title}
             badge={offDuty.badge}
             variant="boxed"
           >
             <p className="newspaper-columns">{offDuty.description}</p>
-            <div className="text-xs-compact mt-2 font-mono text-neutral-600">{offDuty.status}</div>
+            <div className="text-xs-compact text-ink-muted mt-2 font-mono">{offDuty.status}</div>
           </Card>
-        </div>
+        </ScrollReveal>
       </div>
     </PageContainer>
   )

@@ -76,7 +76,8 @@ export const EXPERIENCE_DATA: ExperienceData = {
       type: 'Full-Time',
       appointmentTag: 'FULL-TIME ROLE',
       logo: '/images/career-education/lamda.svg',
-      leadStory: 'ENGINEERING HIGH-PERFORMANCE, ACCESSIBLE FRONTEND SYSTEMS ACROSS ENTERPRISE PLATFORMS',
+      leadStory:
+        'ENGINEERING HIGH-PERFORMANCE, ACCESSIBLE FRONTEND SYSTEMS ACROSS ENTERPRISE PLATFORMS',
       narrative:
         'Delivered core frontend architecture across multiple production enterprise applications—spanning data-heavy management systems, interactive analytics dashboards, complex workflow builders, and document inspection tools in close collaboration with product designers and QA.',
       highlights: [

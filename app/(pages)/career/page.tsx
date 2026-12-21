@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import PageContainer from '@/components/layout/PageContainer'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 import { CAREER_DATA } from './data/career'
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function CareerPage() {
       nextHref={meta.nextHref}
     >
       {/* Overview Lead */}
-      <div className="border-ink-rule mb-6 border-b-2 pb-3">
+      <ScrollReveal className="border-ink-rule mb-6 border-b-2 pb-3">
         <div className="text-ink-subtle mb-1 flex flex-wrap items-center justify-between font-sans text-xs tracking-wider uppercase">
           <span className="text-ink-primary font-bold">{overview.dispatchesTag}</span>
           <span>{overview.archiveTag}</span>
@@ -34,7 +35,7 @@ export default function CareerPage() {
         <p className="text-ink-subtle mt-1 font-serif text-sm italic sm:text-base">
           {overview.subtitle}
         </p>
-      </div>
+      </ScrollReveal>
 
       {/* Main 2-Column Broad Layout */}
       <div className="divide-ink-rule/25 grid grid-cols-1 gap-6 divide-y lg:grid-cols-12 lg:divide-x lg:divide-y-0">
@@ -49,8 +50,9 @@ export default function CareerPage() {
 
           <div className="space-y-6">
             {milestones.map((milestone, idx) => (
-              <div
+              <ScrollReveal
                 key={idx}
+                delay={Math.min(idx * 60, 180)}
                 className="border-ink-rule relative space-y-1 border-l-2 pl-6"
               >
                 {/* Print Milestone Dot */}
@@ -80,7 +82,7 @@ export default function CareerPage() {
                 <p className="text-ink-body newspaper-columns font-serif text-xs leading-relaxed sm:text-sm">
                   {milestone.summary}
                 </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -96,8 +98,9 @@ export default function CareerPage() {
 
           <div className="space-y-4">
             {education.map((edu, idx) => (
-              <div
+              <ScrollReveal
                 key={idx}
+                delay={idx * 80}
                 className="border-ink-rule bg-paper-white space-y-2 border p-3.5"
               >
                 <div className="border-ink-rule/30 flex items-center justify-between border-b pb-1">
@@ -141,7 +144,7 @@ export default function CareerPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

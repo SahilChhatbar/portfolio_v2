@@ -119,7 +119,7 @@ export default function Article({
                   href={primaryLink.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-ink-primary text-paper-bg font-headline inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+                  className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors"
                 >
                   <span>{primaryLink.text}</span>
                   <Icon
@@ -130,7 +130,7 @@ export default function Article({
               ) : (
                 <Link
                   href={primaryLink.href}
-                  className="bg-ink-primary text-paper-bg font-headline inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-neutral-800"
+                  className="bg-ink-primary text-paper-bg font-headline hover:bg-ink-dark inline-flex items-center space-x-1.5 px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors"
                 >
                   <span>{primaryLink.text}</span>
                   <Icon

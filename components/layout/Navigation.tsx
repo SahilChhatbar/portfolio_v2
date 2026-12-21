@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 interface NavItem {
   name: string
@@ -71,8 +72,8 @@ export default function Navigation() {
   return (
     <>
       {/* Desktop Navigation Ribbon (sm+) */}
-      <nav className="bg-paper-bg border-ink-rule relative z-30 my-1 hidden w-full border-t-2 border-b-2 sm:flex">
-        <div className="flex flex-1 items-center justify-center px-2">
+      <nav className="bg-paper-bg border-ink-rule relative z-30 my-1 hidden w-full items-center justify-between border-t-2 border-b-2 px-2 sm:flex">
+        <div className="flex flex-1 items-center justify-center">
           {NAV_ITEMS.map((item) => {
             const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
 
@@ -91,6 +92,7 @@ export default function Navigation() {
             )
           })}
         </div>
+        <ThemeToggle className="shrink-0" />
       </nav>
 
       {/* Mobile Header Bar with Hamburger Button (<sm) */}
@@ -105,37 +107,42 @@ export default function Navigation() {
           </span>
         </div>
 
-        {/* Hamburger Menu Toggle Button */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-controls="mobile-navigation-drawer"
-          className="border-ink-rule/30 bg-paper-white hover:bg-ink-primary/10 active:bg-ink-primary active:text-paper-bg flex items-center justify-center border p-2 transition-colors select-none"
-        >
-          {/* Animated Hamburger / Close Icon */}
-          <div
-            className="flex h-3.5 w-4 flex-col justify-between"
-            aria-hidden="true"
+        {/* Theme & Hamburger Controls */}
+        <div className="flex items-center space-x-2">
+          <ThemeToggle />
+
+          {/* Hamburger Menu Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-controls="mobile-navigation-drawer"
+            className="border-ink-rule/30 bg-paper-white hover:bg-ink-primary/10 active:bg-ink-primary active:text-paper-bg flex items-center justify-center border p-2 transition-colors select-none"
           >
-            <span
-              className={`bg-ink-primary block h-0.5 w-full transform rounded-xs transition-all duration-300 ease-in-out ${
-                isOpen ? 'translate-y-1.5 rotate-45' : ''
-              }`}
-            />
-            <span
-              className={`bg-ink-primary block h-0.5 w-full rounded-xs transition-all duration-200 ease-in-out ${
-                isOpen ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-            <span
-              className={`bg-ink-primary block h-0.5 w-full transform rounded-xs transition-all duration-300 ease-in-out ${
-                isOpen ? '-translate-y-1.5 -rotate-45' : ''
-              }`}
-            />
-          </div>
-        </button>
+            {/* Animated Hamburger / Close Icon */}
+            <div
+              className="flex h-3.5 w-4 flex-col justify-between"
+              aria-hidden="true"
+            >
+              <span
+                className={`bg-ink-primary block h-0.5 w-full transform rounded-xs transition-all duration-300 ease-in-out ${
+                  isOpen ? 'translate-y-1.5 rotate-45' : ''
+                }`}
+              />
+              <span
+                className={`bg-ink-primary block h-0.5 w-full rounded-xs transition-all duration-200 ease-in-out ${
+                  isOpen ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <span
+                className={`bg-ink-primary block h-0.5 w-full transform rounded-xs transition-all duration-300 ease-in-out ${
+                  isOpen ? '-translate-y-1.5 -rotate-45' : ''
+                }`}
+              />
+            </div>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation Backdrop & Slide-in Drawer */}

@@ -3,6 +3,8 @@ export const ICONS = {
   externalLink: 'material-symbols:open-in-new',
   arrowRight: 'material-symbols:arrow-forward',
   download: 'material-symbols:download',
+  lightMode: 'material-symbols:light-mode-outline',
+  darkMode: 'material-symbols:dark-mode-outline',
 
   // Social & Contacts
   email: 'material-symbols:mail-outline',
