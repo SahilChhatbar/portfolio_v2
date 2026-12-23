@@ -1,7 +1,7 @@
 import React from 'react'
 
-const TILE = 420
-const GRID = 12
+const TILE = 336
+const GRID = 7
 const CELL = TILE / GRID
 
 interface Point3D {
@@ -248,9 +248,10 @@ export default function PaperCrumbles() {
   return (
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      style={{ contain: 'strict' }}
       aria-hidden="true"
     >
-      <svg className="paper-crumble-sheet h-full w-full opacity-30">
+      <svg className="paper-crumble-sheet absolute -inset-[18%] h-[136%] w-[136%] opacity-30">
         <CrumpledPaperDefs idPrefix="bg" />
 
         <rect

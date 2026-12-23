@@ -9,25 +9,12 @@ const THEME_CHANGE_EVENT = 'theme-change'
 function subscribe(callback: () => void) {
   if (typeof window === 'undefined') return () => {}
 
-  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-  const handleMediaChange = () => {
-    try {
-      if (!localStorage.getItem('theme')) {
-        document.documentElement.classList.toggle('dark', mediaQuery.matches)
-        document.documentElement.style.colorScheme = mediaQuery.matches ? 'dark' : 'light'
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-    callback()
-  }
-
   window.addEventListener(THEME_CHANGE_EVENT, callback)
-  mediaQuery.addEventListener('change', handleMediaChange)
+  window.addEventListener('storage', callback)
 
   return () => {
     window.removeEventListener(THEME_CHANGE_EVENT, callback)
-    mediaQuery.removeEventListener('change', handleMediaChange)
+    window.removeEventListener('storage', callback)
   }
 }
 
@@ -48,6 +35,12 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     const nextIsDark = !document.documentElement.classList.contains('dark')
     document.documentElement.classList.toggle('dark', nextIsDark)
     document.documentElement.style.colorScheme = nextIsDark ? 'dark' : 'light'
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]')
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', nextIsDark ? '#121212' : '#f9f7f1')
+    }
+
     try {
       localStorage.setItem('theme', nextIsDark ? 'dark' : 'light')
     } catch {

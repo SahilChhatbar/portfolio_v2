@@ -181,36 +181,26 @@ body {
 @keyframes paperTurnForward {
   0% {
     opacity: 0;
-    transform: perspective(1600px) rotateY(-10deg) translateX(-14px) scale(0.982);
-    filter: brightness(0.9);
-    box-shadow: -12px 0 32px color-mix(in srgb, var(--ink-primary) 14%, transparent);
-  }
-  50% {
-    opacity: 0.94;
-    filter: brightness(0.97);
+    transform: perspective(1600px) rotateY(-8deg) translateX(-12px) scale(0.985);
   }
   100% {
     opacity: 1;
-    transform: perspective(1600px) rotateY(0deg) translateX(0) scale(1);
-    filter: brightness(1);
-    box-shadow: none;
+    transform: none;
   }
 }
 
 .animate-paper-forward {
-  animation: paperTurnForward 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: paperTurnForward 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: left center;
-  will-change: transform, opacity, filter;
-  backface-visibility: hidden;
 }
 
 /* Lightweight Scroll Reveal */
 .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 10px, 0);
   transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .scroll-reveal[data-visible='true'] {
@@ -221,24 +211,25 @@ body {
 /* Lightweight Stepped Background Paper Crumble Animation (1s per step) */
 @keyframes paperCrumbleStep {
   0% {
-    transform: scale(1.45) translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   25% {
-    transform: scale(1.45) translate3d(12%, -9%, 0) rotate(4deg);
+    transform: translate3d(8.5%, -6.5%, 0) rotate(3deg);
   }
   50% {
-    transform: scale(1.45) translate3d(-11%, 9.5%, 0) rotate(-3.5deg);
+    transform: translate3d(-8%, 6.8%, 0) rotate(-2.8deg);
   }
   75% {
-    transform: scale(1.45) translate3d(9.5%, 10%, 0) rotate(3deg);
+    transform: translate3d(7%, 7.2%, 0) rotate(2.4deg);
   }
   100% {
-    transform: scale(1.45) translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 
 .paper-crumble-sheet {
-  transform: scale(1.45);
+  will-change: transform;
+  backface-visibility: hidden;
   animation: paperCrumbleStep 4s steps(1, end) infinite;
 }
 

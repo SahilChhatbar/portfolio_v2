@@ -156,8 +156,8 @@ export default function Navigation() {
       >
         {/* Backdrop Overlay */}
         <div
-          className={`bg-ink-black/50 absolute inset-0 backdrop-blur-xs transition-opacity duration-300 ${
-            isOpen ? 'opacity-100' : 'opacity-0'
+          className={`bg-ink-black/50 absolute inset-0 transition-opacity duration-300 ${
+            isOpen ? 'opacity-100 backdrop-blur-xs' : 'opacity-0'
           }`}
           onClick={() => setIsOpen(false)}
           aria-hidden="true"

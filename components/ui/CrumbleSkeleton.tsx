@@ -6,7 +6,7 @@ function CrumbleBlock({ className = '' }: { className?: string }) {
       className={`border-ink-rule/20 bg-paper-card relative overflow-hidden border ${className}`}
       aria-hidden="true"
     >
-      <svg className="paper-crumble-sheet h-full w-full opacity-60">
+      <svg className="paper-crumble-sheet absolute -inset-[18%] h-[136%] w-[136%] opacity-60">
         <rect
           width="100%"
           height="100%"
