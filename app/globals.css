@@ -190,7 +190,7 @@ body {
 }
 
 .animate-paper-forward {
-  animation: paperTurnForward 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: paperTurnForward 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: left center;
 }
 
