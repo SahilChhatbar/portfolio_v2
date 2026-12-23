@@ -1,7 +1,7 @@
 import React from 'react'
 
-const TILE = 336
-const GRID = 7
+const TILE = 270
+const GRID = 9
 const CELL = TILE / GRID
 
 interface Point3D {
@@ -33,7 +33,7 @@ function hash2D(ix: number, iy: number, salt: number): number {
 function getVertex(gx: number, gy: number): Point3D {
   const jx = (hash2D(gx, gy, 1) - 0.5) * CELL * 0.68
   const jy = (hash2D(gx, gy, 2) - 0.5) * CELL * 0.68
-  const z = (hash2D(gx, gy, 3) - 0.5) * 24
+  const z = (hash2D(gx, gy, 3) - 0.5) * 28
   return {
     x: Number((gx * CELL + jx).toFixed(1)),
     y: Number((gy * CELL + jy).toFixed(1)),
@@ -251,7 +251,7 @@ export default function PaperCrumbles() {
       style={{ contain: 'strict' }}
       aria-hidden="true"
     >
-      <svg className="paper-crumble-sheet absolute -inset-[18%] h-[136%] w-[136%] opacity-30">
+      <svg className="paper-crumble-sheet absolute -inset-[18%] h-[136%] w-[136%] opacity-38">
         <CrumpledPaperDefs idPrefix="bg" />
 
         <rect
